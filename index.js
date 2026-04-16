@@ -1,9 +1,13 @@
 const express = require("express")
+const dotenv = require("dotenv")
 const app = express()
+const dbConnection = require("./databaseConnection")
 
 const userRouter = require("./routes/users")
 const bookRouter = require("./routes/books")
 
+dotenv.config()
+dbConnection()
 app.use(express.json());
 
 app.get("/",(req,res)=>{
